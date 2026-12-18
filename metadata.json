@@ -1,0 +1,6 @@
+{
+  "name": "AI Tools Deep Dive",
+  "description": "Interactive deep-dive guide to ChatGPT, Claude, Gemini, Google AI Studio, Grok, and DeepSeek.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

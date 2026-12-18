@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Tools Deep Dive: ChatGPT, Claude, Gemini, AI Studio, Grok, DeepSeek</title>
+<style>
+:root{--bg:#0a0620;--ink:#fbf8ff;--mute:#bfb3e8;--g:#19e0b4;--a:#ff7a45;--m:#5f8dff;--s:#c15cff;--x:#ffd83d;--d:#2ad4ff;--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+#cv{position:fixed;inset:0;z-index:-2}
+body::before{content:"";position:fixed;inset:-40%;z-index:-3;background:conic-gradient(#3a0f7a,#06406e,#0b6b5e,#7a1a6e,#3a0f7a);filter:blur(100px);opacity:.7;animation:sp 45s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#bar{position:fixed;top:0;left:0;height:5px;width:0;z-index:99;background:linear-gradient(90deg,var(--g),var(--x),var(--a),var(--s),var(--d));box-shadow:0 0 14px var(--x)}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(255,216,61,.28),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
+nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:12px}
+nav a{width:14px;height:14px;border-radius:50%;background:var(--line);border:2px solid #fff6;transition:.3s;display:block}
+nav a:hover,nav a.on{background:var(--x);transform:scale(1.7);box-shadow:0 0 14px var(--x)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+section{padding:100px 0;position:relative}
+h2{font-size:clamp(2rem,5vw,3.4rem);text-align:center;line-height:1.15;margin-bottom:14px;background:linear-gradient(90deg,var(--x),var(--a),var(--s),var(--d),var(--x));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:300% 0}}
+.sub{text-align:center;color:var(--mute);max-width:720px;margin:0 auto 54px;font-size:1.08rem}
+.rv{opacity:0;transform:translateY(60px) rotateX(18deg) scale(.95);transition:opacity .9s,transform .9s cubic-bezier(.2,.9,.3,1.2)}
+.rv.in{opacity:1;transform:none}
+
+/* HERO */
+header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:50px 0 70px;overflow:hidden}
+.ring-s{height:230px;perspective:900px;margin-bottom:30px;display:grid;place-items:center}
+.ring{width:96px;height:96px;position:relative;transform-style:preserve-3d;animation:rr 18s linear infinite}
+.ring:hover{animation-play-state:paused}
+.ring b{position:absolute;inset:0;border-radius:28px;display:grid;place-items:center;font-size:2.6rem;color:#150b30;background:var(--c);box-shadow:0 0 40px var(--c),inset 0 0 18px #fff8;transform:rotateY(calc(var(--i)*60deg)) translateZ(200px)}
+@keyframes rr{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(360deg)}}
+h1{font-size:clamp(2.6rem,8vw,6rem);line-height:1.04;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,var(--g),var(--x),var(--a),var(--s),var(--m),var(--d),var(--g));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;filter:drop-shadow(0 8px 30px #c15cff66)}
+.type{font-size:clamp(1.1rem,3vw,1.7rem);min-height:2.4em;margin:20px 0 10px;color:var(--x);font-weight:700}
+.type::after{content:"|";animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lead{max-width:700px;margin:0 auto 34px;color:var(--mute);font-size:1.15rem}
+.cta{display:inline-block;padding:16px 40px;border-radius:60px;font-weight:800;text-decoration:none;color:#150b30;background:linear-gradient(135deg,var(--x),var(--a),var(--s));background-size:200%;box-shadow:0 12px 36px #ff7a4588;transition:.35s;animation:sh 4s linear infinite}
+.cta:hover{transform:translateY(-6px) scale(1.08) rotate(-1.5deg);box-shadow:0 22px 50px #ff7a45cc}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:60px}
+.stat{padding:22px 10px;border-radius:24px;background:#ffffff12;border:1px solid var(--line);backdrop-filter:blur(8px);transition:.4s}
+.stat:hover{transform:translateY(-10px) rotateX(12deg);background:#ffffff22}
+.stat b{display:block;font-size:2.6rem;color:var(--x)}
+
+/* MARQUEE */
+.mq{overflow:hidden;background:#0006;border-block:1px solid var(--line);padding:16px 0;transform:rotate(-1.2deg);margin:10px -20px}
+.tr{display:flex;gap:50px;width:max-content;animation:sl 26s linear infinite;font-weight:900;font-size:1.5rem}
+.tr span:nth-child(6n+1){color:var(--g)}.tr span:nth-child(6n+2){color:var(--a)}.tr span:nth-child(6n+3){color:var(--m)}.tr span:nth-child(6n+4){color:var(--s)}.tr span:nth-child(6n+5){color:var(--x)}.tr span:nth-child(6n){color:var(--d)}
+@keyframes sl{to{transform:translateX(-50%)}}
+
+/* WHY */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.w{padding:30px;border-radius:26px;background:linear-gradient(150deg,#ffffff1c,#ffffff08);border:1px solid var(--line);transition:.45s}
+.w:hover{transform:perspective(700px) rotateY(10deg) translateY(-10px);box-shadow:0 24px 50px #c15cff55}
+.w i{font-style:normal;font-size:2.8rem;display:block;animation:bo 3s ease-in-out infinite}
+@keyframes bo{50%{transform:translateY(-12px) rotate(8deg)}}
+.w h3{margin:8px 0 6px;color:var(--x)}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:34px;perspective:1300px}
+.bd{padding:3px;border-radius:30px;background:conic-gradient(from var(--r,0deg),var(--c),#fff,var(--c),#0000,var(--c));animation:ro 5s linear infinite}
+@property --r{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ro{to{--r:360deg}}
+.card{position:relative;height:100%;border-radius:27px;padding:32px;background:linear-gradient(160deg,#241450,#120a30);transform-style:preserve-3d;transition:transform .2s ease-out;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffffff40,transparent 45%)}
+.card>*{transform:translateZ(34px)}
+.bg{width:78px;height:78px;border-radius:24px;display:grid;place-items:center;font-size:2.3rem;font-weight:900;color:#150b30;background:var(--c);margin-bottom:14px;box-shadow:0 0 30px var(--c);animation:pu 3s ease-in-out infinite}
+@keyframes pu{50%{transform:translateZ(34px) rotate(-8deg) scale(1.08)}}
+.card h3{font-size:2rem;color:var(--c)}
+.mk{color:var(--mute);font-size:.9rem;margin-bottom:12px}
+.tl{font-weight:800;font-size:1.1rem;margin-bottom:10px}
+.card ul{list-style:none;margin:12px 0}
+.card li{padding-left:28px;position:relative;margin:7px 0}
+.card li::before{content:"✦";position:absolute;left:0;color:var(--c);animation:sp 6s linear infinite}
+.card li::before{display:inline-block}
+.m{margin:14px 0}
+.m div{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute)}
+.m span{display:block;height:9px;border-radius:9px;background:#ffffff1a;margin:3px 0 9px;overflow:hidden}
+.m span i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--c),#fff);transition:width 1.6s cubic-bezier(.2,.9,.3,1)}
+.best,.warn{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:.93rem}
+.best{background:#0005;border-left:4px solid var(--c)}
+.warn{background:#ff7a4515;border-left:4px solid #ff7a45}
+.note{text-align:center;color:var(--mute);font-size:.85rem;margin-top:22px}
+
+/* TABLE */
+.sc{overflow-x:auto;border-radius:24px;border:1px solid var(--line);background:#0005}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th,td{padding:16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:linear-gradient(90deg,#5a2ad0,#0f78a0,#0b8a6a)}
+tbody tr{transition:.3s}
+tbody tr:hover{background:#ffffff1c;transform:scale(1.015)}
+td:first-child{font-weight:900}
+
+/* PICKER */
+.pk{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:28px}
+.pk button{font:inherit;font-weight:800;cursor:pointer;padding:13px 24px;border-radius:50px;color:var(--ink);border:2px solid var(--line);background:#ffffff12;transition:.3s}
+.pk button:hover{transform:translateY(-5px) rotate(-3deg);border-color:var(--x)}
+.pk button[aria-pressed=true]{background:linear-gradient(135deg,var(--x),var(--a));color:#150b30;border-color:transparent;transform:scale(1.1);box-shadow:0 10px 30px #ff7a4577}
+#ans{max-width:760px;margin:0 auto;padding:32px;border-radius:28px;background:#ffffff14;border:1px solid var(--line);text-align:center;font-size:1.15rem;min-height:140px;transition:.3s;display:grid;place-items:center}
+#ans.sw{opacity:0;transform:rotateX(70deg) scale(.9)}
+
+/* RECIPE */
+.rc{max-width:820px;margin:0 auto;border-radius:28px;padding:34px;background:linear-gradient(135deg,#19e0b422,#c15cff22);border:2px dashed var(--x);position:relative}
+.rc ol{margin:12px 0 20px 22px}.rc li{margin:6px 0}
+.rc code{display:block;padding:18px;border-radius:16px;background:#000a;color:var(--g);font-size:.95rem;line-height:1.6;white-space:pre-wrap}
+.rc button{margin-top:14px;font:inherit;font-weight:800;padding:11px 26px;border-radius:40px;border:0;cursor:pointer;background:var(--x);color:#150b30;transition:.3s}
+.rc button:hover{transform:scale(1.1) rotate(-2deg)}
+
+/* TIPS + FAQ */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.tip{padding:26px;border-radius:24px;background:#ffffff12;border:1px solid var(--line);transition:.5s}
+.tip:hover{transform:perspective(600px) rotateX(10deg) rotateY(-10deg) translateY(-8px);background:#ffffff24}
+.tip i{font-style:normal;font-size:2.4rem;display:block;animation:bo 3.4s ease-in-out infinite}
+details{max-width:820px;margin:0 auto 14px;border-radius:20px;background:#ffffff12;border:1px solid var(--line);overflow:hidden;transition:.3s}
+details[open]{background:#ffffff20;box-shadow:0 10px 36px #5f8dff44}
+summary{cursor:pointer;padding:18px 24px;font-weight:800;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"＋";color:var(--x);transition:transform .4s}
+details[open] summary::after{transform:rotate(135deg)}
+details p{padding:0 24px 20px;color:var(--mute);animation:fd .5s}
+@keyframes fd{from{opacity:0;transform:translateY(-12px)}}
+footer{text-align:center;padding:80px 20px;border-top:1px solid var(--line);color:var(--mute)}
+footer strong{display:block;font-size:clamp(1.5rem,4vw,2.4rem);color:var(--ink);margin-bottom:10px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--x);outline-offset:3px}
+@media(max-width:700px){nav{display:none}section{padding:64px 0}.ring-s{transform:scale(.62);height:170px}#glow{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.tabs{position:sticky;top:8px;z-index:40;display:flex;gap:10px;overflow-x:auto;padding:10px;border-radius:60px;background:#0a0620d9;backdrop-filter:blur(12px);border:1px solid var(--line);margin-bottom:34px;scrollbar-width:thin}
+.tabs button{flex:none;font:inherit;font-weight:800;cursor:pointer;padding:11px 22px;border-radius:40px;border:2px solid var(--c);background:transparent;color:var(--c);transition:.3s}
+.tabs button:hover{transform:translateY(-4px) scale(1.06)}
+.tabs button[aria-pressed=true]{background:var(--c);color:#150b30;box-shadow:0 0 28px var(--c)}
+.ch{perspective:1200px;animation:fl .9s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes fl{from{opacity:0;transform:rotateY(-70deg) scale(.9)}}
+.cb{display:flex;gap:30px;align-items:center;flex-wrap:wrap;padding:36px;border-radius:32px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,#150b30),#150b30);border:2px solid var(--c);box-shadow:0 0 60px color-mix(in srgb,var(--c) 40%,transparent)}
+.big{width:150px;height:150px;border-radius:40px;display:grid;place-items:center;font-size:5rem;font-weight:900;color:#150b30;background:var(--c);flex:none;margin:auto;animation:fy 6s ease-in-out infinite;box-shadow:0 0 50px var(--c),inset 0 0 30px #fff9}
+@keyframes fy{50%{transform:rotateY(28deg) rotateX(12deg) translateY(-14px)}}
+.cb>div:last-child{flex:1;min-width:260px}
+.cb h3{font-size:2.4rem;color:var(--c)}
+.tg{font-weight:800;color:var(--x);margin:4px 0 10px}
+.ch h4{font-size:1.5rem;margin:38px 0 16px;color:var(--c)}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.ft div{padding:22px;border-radius:22px;background:#ffffff12;border:1px solid var(--line);border-top:4px solid var(--c);transition:.4s}
+.ft div:hover{transform:perspective(600px) rotateX(10deg) rotateY(-8deg) translateY(-8px);background:#ffffff22}
+.ft i{font-style:normal;font-size:2rem;display:block}
+.us{list-style:none}
+.us li{padding:12px 18px 12px 46px;margin:8px 0;border-radius:16px;background:#ffffff0e;position:relative;transition:.3s}
+.us li:hover{transform:translateX(12px);background:#ffffff1c}
+.us li::before{content:"✔";position:absolute;left:16px;color:var(--c)}
+.pm{display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:16px;background:#000a;margin:10px 0;border-left:4px solid var(--c)}
+.pm code{flex:1;color:var(--g);font-size:.92rem}
+.pm button{flex:none;border:0;border-radius:30px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer;background:var(--c);color:#150b30;transition:.3s}
+.pm button:hover{transform:scale(1.1)}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:34px}
+.pc>div{padding:24px;border-radius:22px}
+.pro{background:#19e0b41f;border:1px solid #19e0b4}.con{background:#ff7a451f;border:1px solid #ff7a45}
+.pc h5{font-size:1.15rem;margin-bottom:8px}.pc p{margin:6px 0}
+.stp{list-style:none;counter-reset:s;border-left:3px dashed var(--c);margin-left:18px;padding-left:34px}
+.stp li{counter-increment:s;position:relative;margin:18px 0;padding:14px 18px;border-radius:16px;background:#ffffff12}
+.stp li::before{content:counter(s);position:absolute;left:-58px;top:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#150b30;font-weight:900;box-shadow:0 0 18px var(--c)}
+.tipb{margin-top:34px;padding:26px;border-radius:24px;text-align:center;font-size:1.1rem;background:linear-gradient(90deg,#ffd83d33,#ff7a4533);border:2px solid var(--x);animation:pu2 3s ease-in-out infinite}
+@keyframes pu2{50%{box-shadow:0 0 40px #ffd83d88}}
+.pcta{text-align:center;padding:56px 26px;border-radius:36px;background:linear-gradient(135deg,#5a2ad055,#0f78a055,#19e0b444);border:2px solid var(--x);box-shadow:0 0 70px #ffd83d44;position:relative;overflow:hidden;animation:pu2 3.5s ease-in-out infinite}
+.pcta::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,#ffffff26,transparent 30%);animation:sp 9s linear infinite;pointer-events:none}
+.pcta>*{position:relative}
+.cbtns{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;perspective:900px}
+.cbtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;padding:18px 34px;border-radius:60px;font-weight:900;font-size:1.1rem;text-decoration:none;color:#fff;transition:transform .35s,box-shadow .35s;animation:bo 3.2s ease-in-out infinite}
+.cbtn.wa{animation-delay:-1.6s}
+.cbtn svg{width:30px;height:30px;fill:#fff;flex:none}
+.cbtn.tg{background:linear-gradient(135deg,#2aabee,#1c6fd6);box-shadow:0 14px 36px #2aabee88}
+.cbtn.wa{background:linear-gradient(135deg,#25d366,#0b8f4a);box-shadow:0 14px 36px #25d36688}
+.cbtn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff77,transparent);transform:skewX(-20deg);animation:swp 3.4s ease-in-out infinite}
+@keyframes swp{to{left:140%}}
+.cbtn:hover{transform:translateY(-8px) rotateX(14deg) scale(1.08);box-shadow:0 26px 54px #ffd83d77}
+@media(max-width:700px){.cbtn{width:100%;justify-content:center;padding:16px 20px;font-size:1rem}}
+@media(max-width:700px){.pm{flex-direction:column;align-items:stretch}.big{width:110px;height:110px;font-size:3.4rem}.tabs{border-radius:24px}}
+</style></head><body>
+<div id="bar"></div><div id="glow"></div><canvas id="cv"></canvas>
+<nav aria-label="Sections"><a href="#top" title="Top"></a><a href="#tools" title="Tools"></a><a href="#deep" title="Deep dives"></a><a href="#compare" title="Compare"></a><a href="#pick" title="Pick"></a><a href="#recipe" title="Prompt recipe"></a><a href="#faq" title="FAQ"></a></nav>
+
+<header id="top"><div class="wrap">
+<div class="ring-s" aria-hidden="true"><div class="ring" id="ring"></div></div>
+<h1>The AI Tools<br>Universe</h1>
+<div class="type" id="type" aria-live="off"></div>
+<p class="lead">ChatGPT, Claude, Gemini, Google AI Studio, Grok and DeepSeek: six brilliant minds, six different superpowers. Learn them once and you will write faster, learn faster, code faster and create more than you thought possible.</p>
+<a class="cta" href="#tools">Explore the universe</a> <a class="cta" href="#deep" style="margin-left:10px">Jump to deep dives</a>
+<div class="stats">
+<div class="stat"><b data-n="6">0</b>Powerful tools</div>
+<div class="stat"><b data-n="4">0</b>Superpowers each</div>
+<div class="stat"><b data-n="10">0</b>Minutes to test one</div>
+<div class="stat"><b data-n="1000">0</b>+ ways to use them</div>
+</div></div></header>
+
+<div class="mq" aria-hidden="true"><div class="tr"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Google AI Studio</span><span>Grok</span><span>DeepSeek</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Google AI Studio</span><span>Grok</span><span>DeepSeek</span></div></div>
+
+<section><div class="wrap">
+<h2 class="rv">Why you cannot ignore AI now</h2>
+<p class="sub rv">AI assistants are the biggest shift in how people work and learn since the search engine. Those who master them gain hours every week, and the gap between users and non-users grows daily.</p>
+<div class="why">
+<div class="w rv"><i>⏱️</i><h3>Win back time</h3>Draft emails, summarize long reports and plan projects in seconds instead of hours.</div>
+<div class="w rv"><i>🎓</i><h3>Learn anything</h3>Get a patient tutor that explains any topic at your level, any time, as many times as you need.</div>
+<div class="w rv"><i>💻</i><h3>Build and fix</h3>Write, debug and understand code, even if you are only starting your programming journey.</div>
+<div class="w rv"><i>🎨</i><h3>Create boldly</h3>Turn a rough spark into outlines, scripts, designs and working prototypes.</div>
+</div></div></section>
+
+<section id="tools"><div class="wrap">
+<h2 class="rv">Meet the six champions</h2>
+<p class="sub rv">Move your mouse over a card (or touch it) to tilt it in 3D and watch the light follow you. The power meters are playful impressions, not scientific benchmarks.</p>
+<div class="grid" id="grid"></div>
+<p class="note">Features, limits and prices change often. Check each official website for the latest details.</p>
+</div></section>
+
+<section id="deep"><div class="wrap">
+<h2 class="rv">Deep-dive chapters</h2>
+<p class="sub rv">One full chapter per tool: its story, superpowers, real-life uses, prompts you can copy, honest strengths and limits, and a four-step path to get started. Tap a tool below to flip to its chapter.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Choose a tool"></div>
+<div id="chap" aria-live="polite"></div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+<h2 class="rv">Side-by-side snapshot</h2>
+<p class="sub rv">The whole universe at a glance. On small screens, swipe the table sideways.</p>
+<div class="sc rv"><table><thead><tr><th>Tool</th><th>Made by</th><th>Signature strength</th><th>Perfect for</th></tr></thead><tbody>
+<tr><td style="color:var(--g)">ChatGPT</td><td>OpenAI</td><td>Versatility and a huge ecosystem</td><td>Everyone</td></tr>
+<tr><td style="color:var(--a)">Claude</td><td>Anthropic</td><td>Writing, reasoning and coding</td><td>Writers, analysts, developers</td></tr>
+<tr><td style="color:var(--m)">Gemini</td><td>Google</td><td>Multimodal and Google integration</td><td>Workspace users, researchers</td></tr>
+<tr><td style="color:var(--s)">Google AI Studio</td><td>Google</td><td>Free prototyping and API access</td><td>Developers and tinkerers</td></tr>
+<tr><td style="color:var(--x)">Grok</td><td>xAI</td><td>Live X data and a playful voice</td><td>Trend watchers</td></tr>
+<tr><td style="color:var(--d)">DeepSeek</td><td>DeepSeek</td><td>Low-cost reasoning, open weights</td><td>Budget builders, researchers</td></tr>
+</tbody></table></div></div></section>
+
+<section id="pick"><div class="wrap">
+<h2 class="rv">Which one is yours?</h2>
+<p class="sub rv">Tap your goal and get an instant recommendation.</p>
+<div class="pk" role="group" aria-label="Choose your goal">
+<button aria-pressed="true" data-k="write">✍️ Write and edit</button><button aria-pressed="false" data-k="code">💻 Code</button><button aria-pressed="false" data-k="research">🔎 Research</button><button aria-pressed="false" data-k="build">🛠️ Build an AI app</button><button aria-pressed="false" data-k="trend">📰 Follow trends</button><button aria-pressed="false" data-k="budget">💰 Spend less</button>
+</div><div id="ans" aria-live="polite"></div></div></section>
+
+<section id="recipe"><div class="wrap">
+<h2 class="rv">The magic prompt recipe</h2>
+<p class="sub rv">Great answers start with great questions. Use this formula with any tool.</p>
+<div class="rc rv"><b>Mix these four ingredients:</b>
+<ol><li><b>Role:</b> who the AI should act as</li><li><b>Task:</b> exactly what you need</li><li><b>Context:</b> audience, facts and limits</li><li><b>Format:</b> length, tone and layout</li></ol>
+<code id="pr">Act as a friendly career coach. Write a 150-word LinkedIn summary for a recent graduate in marketing who loves data. Use a warm, confident tone and end with a call to action.</code>
+<button id="cp">Copy this prompt</button></div></div></section>
+
+<section><div class="wrap">
+<h2 class="rv">Pro tips for better results</h2>
+<p class="sub rv">The tool matters, but how you use it matters even more.</p>
+<div class="tips">
+<div class="tip rv"><i>🎯</i><b>Be specific.</b> Say who the answer is for and what format you want.</div>
+<div class="tip rv"><i>🧩</i><b>Give context.</b> Paste the text, data or code instead of describing it.</div>
+<div class="tip rv"><i>🔁</i><b>Iterate.</b> Treat the first reply as a draft and ask for improvements.</div>
+<div class="tip rv"><i>🪜</i><b>Ask for steps.</b> For hard problems, request step-by-step reasoning.</div>
+<div class="tip rv"><i>✅</i><b>Verify facts.</b> AI can be confidently wrong, so check key claims.</div>
+<div class="tip rv"><i>🔐</i><b>Protect privacy.</b> Never paste passwords or confidential records.</div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<h2 class="rv">Quick answers</h2><p class="sub rv">Tap a question to open it.</p>
+<details class="rv"><summary>Do I need to pay to start?</summary><p>Most of these tools offer a free tier, and Google AI Studio is a free place to experiment. Paid plans usually add higher limits and newer models, so test free first.</p></details>
+<details class="rv"><summary>Can I trust everything AI tells me?</summary><p>No. AI can make mistakes or sound sure when it is wrong. Double-check important facts, numbers, legal or medical details with trusted sources.</p></details>
+<details class="rv"><summary>Should I use just one tool?</summary><p>Try several. Giving the same prompt to two or three tools is the fastest way to learn which one fits your style and tasks.</p></details>
+<details class="rv"><summary>Is it safe to share work documents?</summary><p>Be careful. Read each tool's privacy settings and your organization's rules before pasting anything confidential.</p></details>
+</div></section>
+
+<section id="join"><div class="wrap"><div class="pcta rv">
+<h2>Ready to master all six AI tools?</h2>
+<p class="sub" style="margin-bottom:34px">Go from curious to confident with our Premium Full Courses on ChatGPT, Claude, Gemini, Google AI Studio, Grok and DeepSeek — available in our official Telegram channel completely for free. Join the channel to access every course now.</p>
+<div class="cbtns">
+<a class="cbtn tg" href="https://t.me/EzanaNetworks" target="_blank" rel="noopener noreferrer" aria-label="Get Free Premium Full Courses on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.5 10.8l5.6 2 2 6.4 3.2-3.6 4.9 3.6z"/></svg><span>Join Free Premium Courses on Telegram</span></a>
+</div></div></div></section>
+
+<footer><strong>Try them all. Keep the ones that make you shine. ✨</strong>A ten-minute test with the same prompt will teach you more than any review.</footer>
+
+<script>
+const T=[
+{n:"ChatGPT",l:"C",c:"#19e0b4",by:"OpenAI",tg:"The all-rounder that made AI mainstream",ul:["Natural conversation, writing and brainstorming","Images, voice chat and file analysis","Custom GPTs and a huge ecosystem"],w:"Answers can be confident but wrong, so verify facts.",b:"Everyday help, creative projects, one app for almost everything.",m:[90,90,88,75]},
+{n:"Claude",l:"A",c:"#ff7a45",by:"Anthropic",tg:"The thoughtful writer and careful reasoner",ul:["Reads and reasons over long documents","Excellent coding, editing and analysis","Artifacts for building apps and documents in chat"],w:"Free usage limits can be tighter than you expect.",b:"Polished writing, deep document work, dependable programming help.",m:[96,95,85,70]},
+{n:"Gemini",l:"G",c:"#5f8dff",by:"Google",tg:"The multimodal assistant inside Google",ul:["Understands text, images, audio and video","Connects with Gmail, Docs, Drive and Search","Strong at up-to-date research"],w:"Best value appears when you already use Google tools.",b:"Workspace users and anyone mixing media types.",m:[85,85,94,80]},
+{n:"Google AI Studio",l:"S",c:"#c15cff",by:"Google",tg:"The free playground for builders",ul:["Test prompts and tune settings like temperature","Upload files, images and audio to try ideas","Get API keys and ready-to-use code"],w:"Made for developers, so it feels technical at first.",b:"Prototyping an AI feature before building a full app.",m:[80,85,90,98]},
+{n:"Grok",l:"X",c:"#ffd83d",by:"xAI",tg:"The witty voice plugged into X",ul:["Access to real-time posts and trends on X","Casual, humorous conversation style","Reasoning and image features in newer versions"],w:"Social content can be noisy, so cross-check news.",b:"Following live conversations and a playful tone.",m:[78,80,85,70]},
+{n:"DeepSeek",l:"D",c:"#2ad4ff",by:"DeepSeek (China)",tg:"The efficiency disruptor",ul:["Strong step-by-step reasoning for math and code","Open-weight models developers can study and run","Very low API cost"],w:"Avoid sharing sensitive data on any hosted service.",b:"Budget-friendly coding and math, plus self-hosting options.",m:[80,90,80,97]}];
+const L=["Writing","Coding","Research","Value"];
+document.getElementById("ring").innerHTML=T.map((t,i)=>`<b style="--i:${i};--c:${t.c}">${t.l}</b>`).join("");
+document.getElementById("grid").innerHTML=T.map(t=>`<div class="bd rv" style="--c:${t.c}"><article class="card"><div class="bg">${t.l}</div><h3>${t.n}</h3><div class="mk">by ${t.by}</div><div class="tl">${t.tg}</div><ul>${t.ul.map(u=>`<li>${u}</li>`).join("")}</ul><div class="m">${t.m.map((v,i)=>`<div><b>${L[i]}</b><b>${v}%</b></div><span><i data-w="${v}"></i></span>`).join("")}</div><div class="best"><b>Best for:</b> ${t.b}</div><div class="warn"><b>Watch out:</b> ${t.w}</div></article></div>`).join("");
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add("in");el.querySelectorAll("[data-w]").forEach(i=>i.style.width=i.dataset.w+"%");io.unobserve(el)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%3)*.12+"s";io.observe(e)});
+// tilt + glare
+document.querySelectorAll(".card").forEach(c=>{c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*20}deg) rotateX(${(.5-y)*20}deg) translateY(-8px)`;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});c.addEventListener("mouseleave",()=>c.style.transform="")});
+// progress + nav
+const bar=document.getElementById("bar"),nv=[...document.querySelectorAll("nav a")];
+addEventListener("scroll",()=>{const h=document.documentElement;bar.style.width=scrollY/(h.scrollHeight-innerHeight)*100+"%";let k=0;nv.forEach((a,i)=>{const s=document.querySelector(a.hash);if(s&&s.getBoundingClientRect().top<innerHeight*.45)k=i});nv.forEach((a,i)=>a.classList.toggle("on",i==k))},{passive:true});
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n;let v=0;const t=setInterval(()=>{v+=Math.ceil(n/40);if(v>=n){v=n;clearInterval(t)}el.textContent=v},35);co.unobserve(el)}),{threshold:.6});
+document.querySelectorAll("[data-n]").forEach(e=>co.observe(e));
+// typewriter
+const P=["Write brilliantly.","Code fearlessly.","Research in minutes.","Create without limits."],ty=document.getElementById("type");let pi=0,ci=0,del=0;
+(function tick(){const p=P[pi];ty.textContent=p.slice(0,ci);if(!del&&ci==p.length){del=1;return setTimeout(tick,1400)}if(del&&ci==0){del=0;pi=(pi+1)%P.length}ci+=del?-1:1;setTimeout(tick,del?35:80)})();
+// picker
+const A={write:'<span><b style="color:var(--a)">Claude</b> shines at polished, natural writing and careful editing. Ask <b style="color:var(--g)">ChatGPT</b> for a second take and fresh ideas.</span>',code:'<span><b style="color:var(--a)">Claude</b> and <b style="color:var(--g)">ChatGPT</b> are superb daily coding partners. <b style="color:var(--d)">DeepSeek</b> adds strong reasoning at low cost.</span>',research:'<span><b style="color:var(--m)">Gemini</b> pairs with Google Search and your files. Compare tools and always check the sources.</span>',build:'<span><b style="color:var(--s)">Google AI Studio</b> lets you test prompts for free and copy API code, then grow the idea into a real app.</span>',trend:'<span><b style="color:var(--x)">Grok</b> is wired into live conversations on X, perfect for what the world is talking about right now.</span>',budget:'<span><b style="color:var(--d)">DeepSeek</b> is known for very low-cost access and <b style="color:var(--s)">Google AI Studio</b> is free to explore. Check current pricing first.</span>'};
+const an=document.getElementById("ans");an.innerHTML=A.write;
+document.querySelectorAll(".pk button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".pk button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");an.classList.add("sw");setTimeout(()=>{an.innerHTML=A[b.dataset.k];an.classList.remove("sw")},260)});
+// copy
+document.getElementById("cp").onclick=function(){const t=document.getElementById("pr").textContent;try{navigator.clipboard.writeText(t).then(()=>this.textContent="Copied! ✅")}catch(e){this.textContent="Select the text and copy it"}};
+// glow cursor
+addEventListener("mousemove",e=>{const g=document.getElementById("glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
+// particles
+const cv=document.getElementById("cv"),x=cv.getContext("2d");let W,H,ps=[],mx=-999,my=-999;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
+addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});
+const cols=["#19e0b4","#ff7a45","#5f8dff","#c15cff","#ffd83d","#2ad4ff"];
+for(let i=0;i<70;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:Math.random()*2.5+1,c:cols[i%6]});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function d(){x.clearRect(0,0,W,H);ps.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-mx,dy=p.y-my,dd=Math.hypot(dx,dy);if(dd<120){p.x+=dx/dd*2;p.y+=dy/dd*2}x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();for(let j=i+1;j<ps.length;j++){const q=ps[j],a=Math.hypot(p.x-q.x,p.y-q.y);if(a<110){x.strokeStyle=p.c;x.globalAlpha=1-a/110;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();x.globalAlpha=1}}});requestAnimationFrame(d)})();
+
+const D=[
+{s:"Launched by OpenAI in November 2022, ChatGPT turned AI chat into a daily habit for hundreds of millions of people. It grew from a simple text chatbot into a full workspace that can talk, see, search the web, analyze files and create images.",
+f:[["🗣️","Voice chat","Talk naturally and hear spoken answers."],["🖼️","Image creation","Turn descriptions into pictures and edit them."],["📊","Data analysis","Upload spreadsheets and get charts and insights."],["🌐","Web search","Bring in fresh information with sources."],["🤖","Custom GPTs","Build specialized assistants for your tasks."],["🧠","Memory","Remember your preferences across chats, if enabled."]],
+u:["Draft and polish emails, reports and CVs","Study with a patient, always-available tutor","Plan trips, meals and workouts","Clean up spreadsheets and build charts","Brainstorm names, slogans and stories"],
+p:["Explain photosynthesis to a 12-year-old, then quiz me with 5 questions.","Act as a travel planner. Build a 3-day Lisbon itinerary for a family on a modest budget.","Here is my CSV data. Find three trends and suggest a simple chart."],
+pr:["Extremely versatile for almost any task","Huge ecosystem, community and tutorials","Strong voice, image and file features"],
+co:["Can state wrong facts confidently","Features and limits differ by plan","Long answers may need trimming"],
+st:["Create a free account","Ask a real question from your day","Refine the answer with follow-up requests","Save your best prompts as a personal library"],
+tip:"Tell it your role and goal once at the top, then keep asking follow-ups. Context beats clever wording."},
+{s:"Built by Anthropic and introduced in 2023, Claude is designed to be helpful, honest and harmless. People love it for natural, human-sounding prose, careful reasoning, and the ability to work through very long documents and codebases.",
+f:[["📚","Long documents","Read and compare large files in one go."],["✍️","Writing partner","Natural tone and sharp, thoughtful editing."],["💻","Coding help","Write, review and debug across many languages."],["🧱","Artifacts","Build apps, documents and visuals beside the chat."],["📁","Projects","Keep files and instructions together for recurring work."],["🛠️","Claude Code","Delegate coding tasks from the command line."]],
+u:["Summarize contracts and research papers","Rewrite drafts in your own voice","Review code and explain bugs clearly","Build small web tools in minutes","Pull action items from long reports"],
+p:["Read the text below and give me a 5-bullet summary, then list risks I may have missed.","Edit this paragraph to sound warmer and clearer. Keep my meaning and show what you changed.","Build a simple budget tracker web page with colors and smooth animations."],
+pr:["Beautiful, human-sounding writing","Strong reasoning and coding","Handles long inputs very well"],
+co:["Free usage limits can run out quickly","Feature set differs by plan and app","Still needs your fact-checking"],
+st:["Sign up and choose a task","Paste or upload your document","Ask for a summary, then dig deeper","Create a Project for work you repeat"],
+tip:"Ask it to think step by step and to flag what it is unsure about. You get more honest, more useful answers."},
+{s:"Google introduced Gemini in late 2023, and it replaced Bard in early 2024. It was designed to be multimodal from the start, so it handles text, images, audio and video, and it plugs directly into the Google tools you already use every day.",
+f:[["📧","Workspace help","Work with Gmail, Docs, Sheets and Drive."],["🎥","Video and audio","Understand clips, recordings and photos."],["🔬","Deep research","Gather and organize sources on a topic."],["🎙️","Gemini Live","Talk things through out loud in real time."],["📏","Large context","Handle very large inputs."],["📱","On your phone","Built into Android and Google apps."]],
+u:["Summarize long email threads","Turn meeting notes into action lists","Research a topic with linked sources","Explain a photo, chart or diagram","Plan events using Docs and Calendar"],
+p:["Summarize my unread emails from this week into three priorities.","Compare these two laptops in a table and recommend one for a student.","Describe what is happening in this photo and suggest a caption."],
+pr:["Deep Google integration","True multimodal understanding","Great for fresh, source-based research"],
+co:["Shines most if you live in Google apps","Some features depend on plan or region","Cited sources still need checking"],
+st:["Sign in with your Google account","Connect the apps you use","Try a research question with sources","Use it by voice on your phone"],
+tip:"Ask for sources and open them yourself. Fast research is only valuable when it is verified."},
+{s:"Google AI Studio is the workshop behind the assistant. It is a browser-based space where you test Gemini models, tune their settings, and turn a great prompt into working code and even small apps, without heavy setup.",
+f:[["🧪","Prompt lab","Test and refine prompts quickly."],["🎛️","Tunable settings","Adjust temperature and other controls."],["📋","System instructions","Give the model a lasting role and rules."],["🧾","Structured output","Request clean JSON for your app."],["🔑","API keys","Create a Gemini API key in minutes."],["⚡","Build mode","Describe an app and let AI draft it."]],
+u:["Prototype a chatbot or tutor","Extract data from receipts and photos","Test prompts before you code","Generate starter code","Learn how AI APIs really work"],
+p:["System instruction: You are a friendly math tutor for teens. Never reveal the final answer first.","Extract name, date and total from this receipt and return JSON only.","Write Python code that sends this prompt using the Gemini API."],
+pr:["A free way to experiment","Fast path from idea to code","Fine control over model behavior"],
+co:["Aimed at developers, so it feels technical","API keys must be kept private","Free limits and terms can change"],
+st:["Open AI Studio with your Google account","Write a prompt and run it","Tune settings and system instructions","Click Get code and start building"],
+tip:"Never paste your API key into public code or screenshots. Treat it exactly like a password."},
+{s:"Grok comes from xAI, the company founded by Elon Musk, and arrived in late 2023. Its edge is a direct line to what is happening on X right now, delivered with a lively, sometimes cheeky voice that feels very different from other assistants.",
+f:[["📡","Live X data","See what people are posting right now."],["🔎","DeepSearch","Dig through the web for fuller answers."],["🧮","Reasoning mode","Think longer on hard problems."],["🎨","Image generation","Create pictures from prompts."],["🎙️","Voice mode","Chat out loud in the app."],["😎","Strong personality","Casual, witty replies."]],
+u:["Track breaking topics as they unfold","Summarize a viral thread quickly","Gauge public reaction to news","Brainstorm punchy social posts","Get quick explainers with attitude"],
+p:["What are people on X saying about this topic today? Group the main opinions.","Summarize this thread in three lines and note any claims worth checking.","Write five witty post ideas for a bakery grand opening."],
+pr:["Real-time social awareness","A lively, memorable voice","A growing set of tools"],
+co:["Social posts can be noisy or false","The tone does not suit every task","Cross-check news elsewhere"],
+st:["Open Grok inside X or its app","Ask about a trending topic","Request sources and grouped opinions","Verify important claims independently"],
+tip:"Ask Grok to separate verified facts from rumors it saw online. It makes the answer far more trustworthy."},
+{s:"DeepSeek is a Chinese AI lab that surprised the world in January 2025 when its R1 reasoning model competed with leading rivals at a reportedly far lower cost. Its open-weight approach lets developers study, adapt and run the models themselves.",
+f:[["🧠","R1 reasoning","Shows step-by-step thinking."],["🔓","Open weights","Download and run models yourself."],["💸","Low API prices","Great for high-volume projects."],["➗","Math and code","Strong at logic-heavy tasks."],["🏠","Local running","Self-host for more data control."],["🌏","Bilingual strength","Works well in Chinese and English."]],
+u:["Solve and explain math problems","Debug and optimize algorithms","Run a private local assistant","Power low-cost apps through the API","Study how reasoning models work"],
+p:["Solve this problem step by step and double-check the final answer.","Review this function for bugs and suggest a faster version.","Explain the difference between a base model and a reasoning model."],
+pr:["Excellent value for money","Open models for researchers and builders","Strong reasoning ability"],
+co:["The hosted app sends data to the provider's servers","Some organizations restrict its use","Content filters follow local rules"],
+st:["Try the web chat with a non-sensitive question","Test a math or coding problem","Explore the open models if you are a developer","Check your workplace rules first"],
+tip:"Never enter private or company data into any hosted AI app. For sensitive work, consider running an open model locally."}];
+const tb=document.getElementById("tabs"),ch=document.getElementById("chap");
+tb.innerHTML=T.map((t,i)=>`<button style="--c:${t.c}" data-i="${i}" aria-pressed="${i==0}">${t.n}</button>`).join("");
+function rd(i){const t=T[i],d=D[i];ch.innerHTML=`<div class="ch" style="--c:${t.c}"><div class="cb"><div class="big">${t.l}</div><div><h3>${t.n}</h3><p class="tg">${t.tg}</p><p>${d.s}</p></div></div>
+<h4>Superpowers</h4><div class="ft">${d.f.map(f=>`<div><i>${f[0]}</i><b>${f[1]}</b><br>${f[2]}</div>`).join("")}</div>
+<h4>Real-life uses</h4><ul class="us">${d.u.map(u=>`<li>${u}</li>`).join("")}</ul>
+<h4>Prompts to copy and try</h4>${d.p.map(p=>`<div class="pm"><code>${p}</code><button>Copy</button></div>`).join("")}
+<div class="pc"><div class="pro"><h5>💪 Strengths</h5>${d.pr.map(x=>`<p>✔ ${x}</p>`).join("")}</div><div class="con"><h5>⚠️ Limits</h5>${d.co.map(x=>`<p>• ${x}</p>`).join("")}</div></div>
+<h4>Your first four steps</h4><ol class="stp">${d.st.map(x=>`<li>${x}</li>`).join("")}</ol>
+<div class="tipb">💡 <b>Pro tip:</b> ${d.tip}</div></div>`}
+tb.onclick=e=>{const b=e.target.closest("button");if(!b)return;[...tb.children].forEach(x=>x.setAttribute("aria-pressed",x==b));rd(+b.dataset.i)};
+ch.onclick=e=>{const b=e.target.closest(".pm button");if(!b)return;try{navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>b.textContent="Copied ✅")}catch(_){b.textContent="Select and copy"}};
+rd(0);
+</script></body></html>
