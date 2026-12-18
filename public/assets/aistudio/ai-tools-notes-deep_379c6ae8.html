@@ -25,9 +25,9 @@ h2{font-size:clamp(2rem,5vw,3.4rem);text-align:center;line-height:1.15;margin-bo
 /* HERO */
 header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:50px 0 70px;overflow:hidden}
 .ring-s{height:230px;perspective:900px;margin-bottom:30px;display:grid;place-items:center}
-.ring{width:96px;height:96px;position:relative;transform-style:preserve-3d;animation:rr 18s linear infinite}
+.ring{width:168px;height:88px;position:relative;transform-style:preserve-3d;animation:rr 18s linear infinite}
 .ring:hover{animation-play-state:paused}
-.ring b{position:absolute;inset:0;border-radius:28px;display:grid;place-items:center;font-size:2.6rem;color:#150b30;background:var(--c);box-shadow:0 0 40px var(--c),inset 0 0 18px #fff8;transform:rotateY(calc(var(--i)*60deg)) translateZ(200px)}
+.ring b{position:absolute;inset:0;border-radius:24px;padding:8px 14px;display:grid;place-items:center;text-align:center;font-size:1.12rem;line-height:1.15;font-weight:900;letter-spacing:-.2px;color:#150b30;background:var(--c);box-shadow:0 0 40px var(--c),inset 0 0 18px #fff8;transform:rotateY(calc(var(--i)*60deg)) translateZ(230px)}
 @keyframes rr{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(360deg)}}
 h1{font-size:clamp(2.6rem,8vw,6rem);line-height:1.04;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,var(--g),var(--x),var(--a),var(--s),var(--m),var(--d),var(--g));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;filter:drop-shadow(0 8px 30px #c15cff66)}
 .type{font-size:clamp(1.1rem,3vw,1.7rem);min-height:2.4em;margin:20px 0 10px;color:var(--x);font-weight:700}
@@ -120,7 +120,7 @@ details p{padding:0 24px 20px;color:var(--mute);animation:fd .5s}
 footer{text-align:center;padding:80px 20px;border-top:1px solid var(--line);color:var(--mute)}
 footer strong{display:block;font-size:clamp(1.5rem,4vw,2.4rem);color:var(--ink);margin-bottom:10px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--x);outline-offset:3px}
-@media(max-width:700px){nav{display:none}section{padding:64px 0}.ring-s{transform:scale(.62);height:170px}#glow{display:none}}
+@media(max-width:700px){nav{display:none}section{padding:64px 0}.ring-s{transform:scale(.56);height:160px}#glow{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 .tabs{position:sticky;top:8px;z-index:40;display:flex;gap:10px;overflow-x:auto;padding:10px;border-radius:60px;background:#0a0620d9;backdrop-filter:blur(12px);border:1px solid var(--line);margin-bottom:34px;scrollbar-width:thin}
@@ -218,8 +218,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <h2 class="rv">Side-by-side snapshot</h2>
 <p class="sub rv">The whole universe at a glance. On small screens, swipe the table sideways.</p>
 <div class="sc rv"><table><thead><tr><th>Tool</th><th>Made by</th><th>Signature strength</th><th>Perfect for</th></tr></thead><tbody>
-<tr><td style="color:var(--g)">ChatGPT</td><td>OpenAI</td><td>Versatility and a huge ecosystem</td><td>Everyone</td></tr>
 <tr><td style="color:var(--a)">Claude</td><td>Anthropic</td><td>Writing, reasoning and coding</td><td>Writers, analysts, developers</td></tr>
+<tr><td style="color:var(--g)">ChatGPT</td><td>OpenAI</td><td>Versatility and a huge ecosystem</td><td>Everyone</td></tr>
 <tr><td style="color:var(--m)">Gemini</td><td>Google</td><td>Multimodal and Google integration</td><td>Workspace users, researchers</td></tr>
 <tr><td style="color:var(--s)">Google AI Studio</td><td>Google</td><td>Free prototyping and API access</td><td>Developers and tinkerers</td></tr>
 <tr><td style="color:var(--x)">Grok</td><td>xAI</td><td>Live X data and a playful voice</td><td>Trend watchers</td></tr>
@@ -272,14 +272,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 <script>
 const T=[
-{n:"ChatGPT",l:"C",c:"#19e0b4",by:"OpenAI",tg:"The all-rounder that made AI mainstream",ul:["Natural conversation, writing and brainstorming","Images, voice chat and file analysis","Custom GPTs and a huge ecosystem"],w:"Answers can be confident but wrong, so verify facts.",b:"Everyday help, creative projects, one app for almost everything.",m:[90,90,88,75]},
 {n:"Claude",l:"A",c:"#ff7a45",by:"Anthropic",tg:"The thoughtful writer and careful reasoner",ul:["Reads and reasons over long documents","Excellent coding, editing and analysis","Artifacts for building apps and documents in chat"],w:"Free usage limits can be tighter than you expect.",b:"Polished writing, deep document work, dependable programming help.",m:[96,95,85,70]},
+{n:"ChatGPT",l:"C",c:"#19e0b4",by:"OpenAI",tg:"The all-rounder that made AI mainstream",ul:["Natural conversation, writing and brainstorming","Images, voice chat and file analysis","Custom GPTs and a huge ecosystem"],w:"Answers can be confident but wrong, so verify facts.",b:"Everyday help, creative projects, one app for almost everything.",m:[90,90,88,75]},
 {n:"Gemini",l:"G",c:"#5f8dff",by:"Google",tg:"The multimodal assistant inside Google",ul:["Understands text, images, audio and video","Connects with Gmail, Docs, Drive and Search","Strong at up-to-date research"],w:"Best value appears when you already use Google tools.",b:"Workspace users and anyone mixing media types.",m:[85,85,94,80]},
 {n:"Google AI Studio",l:"S",c:"#c15cff",by:"Google",tg:"The free playground for builders",ul:["Test prompts and tune settings like temperature","Upload files, images and audio to try ideas","Get API keys and ready-to-use code"],w:"Made for developers, so it feels technical at first.",b:"Prototyping an AI feature before building a full app.",m:[80,85,90,98]},
 {n:"Grok",l:"X",c:"#ffd83d",by:"xAI",tg:"The witty voice plugged into X",ul:["Access to real-time posts and trends on X","Casual, humorous conversation style","Reasoning and image features in newer versions"],w:"Social content can be noisy, so cross-check news.",b:"Following live conversations and a playful tone.",m:[78,80,85,70]},
 {n:"DeepSeek",l:"D",c:"#2ad4ff",by:"DeepSeek (China)",tg:"The efficiency disruptor",ul:["Strong step-by-step reasoning for math and code","Open-weight models developers can study and run","Very low API cost"],w:"Avoid sharing sensitive data on any hosted service.",b:"Budget-friendly coding and math, plus self-hosting options.",m:[80,90,80,97]}];
 const L=["Writing","Coding","Research","Value"];
-document.getElementById("ring").innerHTML=T.map((t,i)=>`<b style="--i:${i};--c:${t.c}">${t.l}</b>`).join("");
+document.getElementById("ring").innerHTML=T.map((t,i)=>`<b style="--i:${i};--c:${t.c}">${t.n}</b>`).join("");
 document.getElementById("grid").innerHTML=T.map(t=>`<div class="bd rv" style="--c:${t.c}"><article class="card"><div class="bg">${t.l}</div><h3>${t.n}</h3><div class="mk">by ${t.by}</div><div class="tl">${t.tg}</div><ul>${t.ul.map(u=>`<li>${u}</li>`).join("")}</ul><div class="m">${t.m.map((v,i)=>`<div><b>${L[i]}</b><b>${v}%</b></div><span><i data-w="${v}"></i></span>`).join("")}</div><div class="best"><b>Best for:</b> ${t.b}</div><div class="warn"><b>Watch out:</b> ${t.w}</div></article></div>`).join("");
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add("in");el.querySelectorAll("[data-w]").forEach(i=>i.style.width=i.dataset.w+"%");io.unobserve(el)}}),{threshold:.12});
@@ -312,14 +312,6 @@ for(let i=0;i<70;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHe
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function d(){x.clearRect(0,0,W,H);ps.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-mx,dy=p.y-my,dd=Math.hypot(dx,dy);if(dd<120){p.x+=dx/dd*2;p.y+=dy/dd*2}x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();for(let j=i+1;j<ps.length;j++){const q=ps[j],a=Math.hypot(p.x-q.x,p.y-q.y);if(a<110){x.strokeStyle=p.c;x.globalAlpha=1-a/110;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();x.globalAlpha=1}}});requestAnimationFrame(d)})();
 
 const D=[
-{s:"Launched by OpenAI in November 2022, ChatGPT turned AI chat into a daily habit for hundreds of millions of people. It grew from a simple text chatbot into a full workspace that can talk, see, search the web, analyze files and create images.",
-f:[["🗣️","Voice chat","Talk naturally and hear spoken answers."],["🖼️","Image creation","Turn descriptions into pictures and edit them."],["📊","Data analysis","Upload spreadsheets and get charts and insights."],["🌐","Web search","Bring in fresh information with sources."],["🤖","Custom GPTs","Build specialized assistants for your tasks."],["🧠","Memory","Remember your preferences across chats, if enabled."]],
-u:["Draft and polish emails, reports and CVs","Study with a patient, always-available tutor","Plan trips, meals and workouts","Clean up spreadsheets and build charts","Brainstorm names, slogans and stories"],
-p:["Explain photosynthesis to a 12-year-old, then quiz me with 5 questions.","Act as a travel planner. Build a 3-day Lisbon itinerary for a family on a modest budget.","Here is my CSV data. Find three trends and suggest a simple chart."],
-pr:["Extremely versatile for almost any task","Huge ecosystem, community and tutorials","Strong voice, image and file features"],
-co:["Can state wrong facts confidently","Features and limits differ by plan","Long answers may need trimming"],
-st:["Create a free account","Ask a real question from your day","Refine the answer with follow-up requests","Save your best prompts as a personal library"],
-tip:"Tell it your role and goal once at the top, then keep asking follow-ups. Context beats clever wording."},
 {s:"Built by Anthropic and introduced in 2023, Claude is designed to be helpful, honest and harmless. People love it for natural, human-sounding prose, careful reasoning, and the ability to work through very long documents and codebases.",
 f:[["📚","Long documents","Read and compare large files in one go."],["✍️","Writing partner","Natural tone and sharp, thoughtful editing."],["💻","Coding help","Write, review and debug across many languages."],["🧱","Artifacts","Build apps, documents and visuals beside the chat."],["📁","Projects","Keep files and instructions together for recurring work."],["🛠️","Claude Code","Delegate coding tasks from the command line."]],
 u:["Summarize contracts and research papers","Rewrite drafts in your own voice","Review code and explain bugs clearly","Build small web tools in minutes","Pull action items from long reports"],
@@ -328,6 +320,14 @@ pr:["Beautiful, human-sounding writing","Strong reasoning and coding","Handles l
 co:["Free usage limits can run out quickly","Feature set differs by plan and app","Still needs your fact-checking"],
 st:["Sign up and choose a task","Paste or upload your document","Ask for a summary, then dig deeper","Create a Project for work you repeat"],
 tip:"Ask it to think step by step and to flag what it is unsure about. You get more honest, more useful answers."},
+{s:"Launched by OpenAI in November 2022, ChatGPT turned AI chat into a daily habit for hundreds of millions of people. It grew from a simple text chatbot into a full workspace that can talk, see, search the web, analyze files and create images.",
+f:[["🗣️","Voice chat","Talk naturally and hear spoken answers."],["🖼️","Image creation","Turn descriptions into pictures and edit them."],["📊","Data analysis","Upload spreadsheets and get charts and insights."],["🌐","Web search","Bring in fresh information with sources."],["🤖","Custom GPTs","Build specialized assistants for your tasks."],["🧠","Memory","Remember your preferences across chats, if enabled."]],
+u:["Draft and polish emails, reports and CVs","Study with a patient, always-available tutor","Plan trips, meals and workouts","Clean up spreadsheets and build charts","Brainstorm names, slogans and stories"],
+p:["Explain photosynthesis to a 12-year-old, then quiz me with 5 questions.","Act as a travel planner. Build a 3-day Lisbon itinerary for a family on a modest budget.","Here is my CSV data. Find three trends and suggest a simple chart."],
+pr:["Extremely versatile for almost any task","Huge ecosystem, community and tutorials","Strong voice, image and file features"],
+co:["Can state wrong facts confidently","Features and limits differ by plan","Long answers may need trimming"],
+st:["Create a free account","Ask a real question from your day","Refine the answer with follow-up requests","Save your best prompts as a personal library"],
+tip:"Tell it your role and goal once at the top, then keep asking follow-ups. Context beats clever wording."},
 {s:"Google introduced Gemini in late 2023, and it replaced Bard in early 2024. It was designed to be multimodal from the start, so it handles text, images, audio and video, and it plugs directly into the Google tools you already use every day.",
 f:[["📧","Workspace help","Work with Gmail, Docs, Sheets and Drive."],["🎥","Video and audio","Understand clips, recordings and photos."],["🔬","Deep research","Gather and organize sources on a topic."],["🎙️","Gemini Live","Talk things through out loud in real time."],["📏","Large context","Handle very large inputs."],["📱","On your phone","Built into Android and Google apps."]],
 u:["Summarize long email threads","Turn meeting notes into action lists","Research a topic with linked sources","Explain a photo, chart or diagram","Plan events using Docs and Calendar"],
